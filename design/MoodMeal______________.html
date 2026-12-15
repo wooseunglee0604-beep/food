@@ -1,0 +1,782 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoodMeal — 인터랙티브 프로토타입</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="542c051974358bba===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#17629B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6BA8E5',
+        'light-on-primary-container': '#003C64',
+        'light-secondary': '#4B6078',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE2FE',
+        'light-on-secondary-container': '#4F647C',
+        'light-tertiary': '#805600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D29938',
+        'light-on-tertiary-container': '#503400',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FE',
+        'light-on-background': '#191C20',
+        'light-surface': '#F8F9FE',
+        'light-surface-dim': '#D8DADF',
+        'light-surface-bright': '#F8F9FE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3F9',
+        'light-surface-container': '#ECEEF3',
+        'light-surface-container-high': '#E7E8ED',
+        'light-surface-container-highest': '#E1E2E8',
+        'light-on-surface': '#191C20',
+        'light-surface-variant': '#DDE3ED',
+        'light-on-surface-variant': '#414750',
+        'light-outline': '#717881',
+        'light-outline-variant': '#C1C7D1',
+        'light-inverse-surface': '#2E3135',
+        'light-inverse-on-surface': '#EFF0F6',
+        'light-inverse-primary': '#9BCBFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9BCBFF',
+        'dark-on-primary': '#003256',
+        'dark-primary-container': '#6BA8E5',
+        'dark-on-primary-container': '#003C64',
+        'dark-secondary': '#B3C9E4',
+        'dark-on-secondary': '#1C3248',
+        'dark-secondary-container': '#33485F',
+        'dark-on-secondary-container': '#A1B7D2',
+        'dark-tertiary': '#F9BC57',
+        'dark-on-tertiary': '#442C00',
+        'dark-tertiary-container': '#D29938',
+        'dark-on-tertiary-container': '#503400',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111417',
+        'dark-on-background': '#E1E2E8',
+        'dark-surface': '#111417',
+        'dark-surface-dim': '#111417',
+        'dark-surface-bright': '#37393E',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#191C20',
+        'dark-surface-container': '#1D2024',
+        'dark-surface-container-high': '#272A2E',
+        'dark-surface-container-highest': '#323539',
+        'dark-on-surface': '#E1E2E8',
+        'dark-surface-variant': '#414750',
+        'dark-on-surface-variant': '#C1C7D1',
+        'dark-outline': '#8B919B',
+        'dark-outline-variant': '#414750',
+        'dark-inverse-surface': '#E1E2E8',
+        'dark-inverse-on-surface': '#2E3135',
+        'dark-inverse-primary': '#17629B',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Alegreya"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Recursive:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      font-family: 'Recursive', 'Noto Sans KR', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between">
+
+    <!-- ==================== VIEW 1: 기분 선택 화면 ==================== -->
+    <div id="view-mood" class="flex flex-col gap-gutter-lg">
+      <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant</span>
+          </span>
+          <div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface block leading-none">MoodMeal</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">저녁 19:20 · 자취방</span>
+          </div>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="자취 환경 및 알레르기 설정" onclick="showToast(&#39;에어프라이어 · 전자레인지 · 갑각류 제외 설정이 적용 중이에요&#39;)" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+        </button>
+      </header>
+
+      <main class="px-page-margin flex flex-col gap-gutter-lg">
+        <section>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface text-balance mb-gutter-xs">오늘 기분이 어때요?</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">지금 기분과 상황을 고르면 딱 맞는 메뉴 3가지를 골라드릴게요.</p>
+        </section>
+
+        <!-- 2x2 Mood Grid -->
+        <section aria-label="오늘의 기분 선택">
+          <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+            <div role="button" tabindex="0" data-mood-card="true" data-mood-label="지침·피곤함" aria-pressed="true" class="h-full rounded-lg bg-light-surface-container-low text-light-on-surface border-2 border-light-primary p-gutter-md shadow-sm transition-colors duration-state-change cursor-pointer flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bedtime</span>
+                </span>
+                <span data-mood-badge="true" class="font-label text-label-sm text-light-primary">선택됨</span>
+              </div>
+              <div>
+                <h2 class="font-title text-title-md text-light-primary mb-gutter-xs">지침·피곤함</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">따뜻한 국물·설거지 최소</p>
+              </div>
+            </div>
+
+            <div role="button" tabindex="0" data-mood-card="true" data-mood-label="스트레스 폭발" aria-pressed="false" class="h-full rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low cursor-pointer flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_fire_department</span>
+                </span>
+                <span data-mood-badge="true" class="font-label text-label-sm text-light-primary hidden">선택됨</span>
+              </div>
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface mb-gutter-xs">스트레스 폭발</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">매콤·바삭하게 확 풀리는 맛</p>
+              </div>
+            </div>
+
+            <div role="button" tabindex="0" data-mood-card="true" data-mood-label="우울·위로 필요" aria-pressed="false" class="h-full rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low cursor-pointer flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-tertiary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rainy</span>
+                </span>
+                <span data-mood-badge="true" class="font-label text-label-sm text-light-primary hidden">선택됨</span>
+              </div>
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface mb-gutter-xs">우울·위로 필요</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">부드럽고 포근한 집밥 느낌</p>
+              </div>
+            </div>
+
+            <div role="button" tabindex="0" data-mood-card="true" data-mood-label="들뜸·특별한 날" aria-pressed="false" class="h-full rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low cursor-pointer flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-secondary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">celebration</span>
+                </span>
+                <span data-mood-badge="true" class="font-label text-label-sm text-light-primary hidden">선택됨</span>
+              </div>
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface mb-gutter-xs">들뜸·특별한 날</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">기분 내기 좋은 플렉스 메뉴</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Method Filter -->
+        <section class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface-variant">해결 방식</span>
+          <div class="flex flex-wrap items-center gap-gutter-sm" data-filter-group="method">
+            <button type="button" aria-pressed="true" data-filter-val="10분 자취요리" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-primary px-gutter-md py-gutter-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">skillet</span>
+              <span class="font-label text-label-md">10분 자취요리</span>
+            </button>
+            <button type="button" aria-pressed="false" data-filter-val="배달·포장" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">delivery_dining</span>
+              <span class="font-label text-label-md">배달·포장</span>
+            </button>
+            <button type="button" aria-pressed="false" data-filter-val="편의점 조합" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-lg text-light-tertiary" aria-hidden="true">storefront</span>
+              <span class="font-label text-label-md">편의점 조합</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Budget Filter -->
+        <section class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface-variant">예산대</span>
+          <div class="flex flex-wrap items-center gap-gutter-sm" data-filter-group="budget">
+            <button type="button" aria-pressed="true" data-filter-val="1만원 이하" class="inline-flex items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-primary px-gutter-md py-gutter-sm transition-colors duration-state-change">
+              <span class="font-label text-label-md tabular-nums">1만원 이하</span>
+            </button>
+            <button type="button" aria-pressed="false" data-filter-val="1~2만원" class="inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant px-gutter-md py-gutter-sm transition-colors duration-state-change">
+              <span class="font-label text-label-md tabular-nums">1~2만원</span>
+            </button>
+            <button type="button" aria-pressed="false" data-filter-val="플렉스" class="inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant px-gutter-md py-gutter-sm transition-colors duration-state-change">
+              <span class="font-label text-label-md">플렉스</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Primary CTA -> Goes to Results -->
+        <section class="pt-gutter-xs">
+          <button id="cta-recommend" type="button" onclick="goToResults()" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md shadow-md transition-colors duration-state-change hover:bg-light-primary-container active:scale-[0.98]">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+            <span id="cta-label" class="font-label text-label-lg">지침·피곤함 맞춤 메뉴 추천받기</span>
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== VIEW 2: 맞춤형 음식 추천 결과 화면 ==================== -->
+    <div id="view-results" class="hidden flex-col gap-gutter-md">
+      <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="기분 선택으로 돌아가기" onclick="switchView(&#39;view-mood&#39;, true)" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </button>
+          <span class="font-title text-title-md text-light-on-surface">맞춤 추천 결과</span>
+        </div>
+
+        <button type="button" onclick="refreshRecommendations()" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">refresh</span>
+          <span class="font-label text-label-md">다시 추천</span>
+        </button>
+      </header>
+
+      <main class="px-page-margin flex flex-col gap-gutter-lg">
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs">
+              <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bedtime</span>
+              <span id="result-mood-chip" class="font-label text-label-sm">지침·피곤함</span>
+            </span>
+            <span class="inline-flex items-center rounded-full bg-light-surface-container text-light-on-surface-variant px-gutter-sm py-gutter-xs">
+              <span id="result-context-chip" class="font-label text-label-sm">10분 자취요리 · 1만원 이하</span>
+            </span>
+          </div>
+
+          <h1 id="result-headline" class="font-headline text-headline-lg-mobile text-light-on-surface text-balance break-keep">
+            지치고 피곤한 오늘, 이런 메뉴 어때요?
+          </h1>
+        </section>
+
+        <!-- 3 Recommended Menu Cards -->
+        <section class="flex flex-col gap-gutter-md">
+          <article class="rounded-lg bg-light-surface-container-lowest text-light-on-surface border-2 border-light-primary p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <div class="relative">
+              <img id="top-dish-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCo7K50WyDAnAsqosFaya_XeLq01ufiYhBDkP39vfpgkdGKKiy6CUaqwIi9VvGzee1Zazmt2L-wZd2zvcNupwOHOgTtDkhnEHHm9cwCYZUZQGHFz6QjsaNwW7NUiS-ORFZKGDZT45yUEJqrwbozAfhjU65D7vxKULqKdbJPjmdWDCC0pV7YfShjgTmt5yXo7GbXRvL9LKnm0r3-zhyrhmpbb2rcbng83RLRPLA8fyJx9iwAbbsL-w" alt="순두부 열라면" class="w-full h-36 object-cover rounded-md" data-stitch-original-src="52419c877a84feab===../../images/sundubu_ramen.jpg">
+              <span class="absolute top-gutter-sm left-gutter-sm inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs shadow-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">auto_awesome</span>
+                <span class="font-label text-label-sm">기분 딱 맞는 1순위</span>
+              </span>
+            </div>
+
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 id="top-dish-name" class="font-title text-title-lg text-light-on-surface">순두부 열라면</h2>
+                <p id="top-dish-reason" class="font-body text-body-md text-light-primary text-pretty">지친 퇴근길, 설거지 적은 따뜻한 국물</p>
+              </div>
+              <span id="top-dish-price" class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">4,500원</span>
+            </header>
+
+            <footer class="pt-gutter-xs">
+              <button type="button" onclick="goToStores(&#39;순두부 열라면&#39;, &#39;../../images/sundubu_ramen.jpg&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm shadow-sm hover:bg-light-primary-container">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">near_me</span>
+                <span class="font-label text-label-lg">이 메뉴로 먹기 (주변 가게 찾기)</span>
+              </button>
+            </footer>
+          </article>
+
+          <article class="rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-md shadow-sm">
+            <div class="grid grid-cols-3 gap-gutter-md items-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBERsNeHmTnAkNManTQ57UJ3Hh3i017Djofr5jp-Vgp7H-24aR5136Hp8ghg8Glqgj6UmtPJBcrQ5MUefan_bau_-amh0CoPOe--MV1844bfZyRX-S6Bc5LA9NzZgRbrBRDtsloNFCYTzZUYjnqBk8fgyhMTsUks1ZVSuIvcjsI7sV46zGL-eLFErrEEyXmciND9TFsb94KJZEalbONP_VVBaPIkQsQlKZ-frlmwymsmc_4p_Pv" alt="계란 간장밥" class="col-span-1 w-full h-24 object-cover rounded-md" data-stitch-original-src="08a3957ff80dc009===../../images/egg_soy_rice.jpg">
+              <div class="col-span-2 flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <h2 class="font-title text-title-md text-light-on-surface">계란 간장밥</h2>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">2,800원</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant">기운 없을 때 5분 만에 완성</p>
+                <div class="flex items-center justify-between pt-gutter-xs">
+                  <span class="font-label text-label-md text-light-tertiary tabular-nums">5분 · 전자레인지</span>
+                  <button type="button" onclick="goToStores(&#39;계란 간장밥&#39;, &#39;../../images/egg_soy_rice.jpg&#39;)" class="rounded-full bg-light-surface-container text-light-primary px-gutter-md py-gutter-xs hover:bg-light-surface-variant">
+                    <span class="font-label text-label-md">선택하기</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-md shadow-sm">
+            <div class="grid grid-cols-3 gap-gutter-md items-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo5wSfjW-E4UkjOLY4e6trv6lv_wca3FybrDPA692PIMHzAkbP5W02hcF0WPDy_lmFseMqjVwzzNI96bAOMsIk15wzFRDWxqk7SD53FmAk28CYYMFfWNAogWP5EXqvL5HNP1hTVuj-UIEzOayUivJzMfeBmW5DuEp-LV0qgP41aIBqtGRMUmf3UO0pueVG-Lr5x6t0jGpSzDVYJyUPIfxL48wKMIgHiDQ_pTbuMZBvtefUFr2wIA" alt="1인 김치찌개" class="col-span-1 w-full h-24 object-cover rounded-md" data-stitch-original-src="114db05c04c864f9===../../images/kimchi_jjigae.jpg">
+              <div class="col-span-2 flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <h2 class="font-title text-title-md text-light-on-surface">1인 김치찌개</h2>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">6,200원</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant">든든하게 속 채우는 집밥</p>
+                <div class="flex items-center justify-between pt-gutter-xs">
+                  <span class="font-label text-label-md text-light-tertiary tabular-nums">12분 · 1인분</span>
+                  <button type="button" onclick="goToStores(&#39;1인 김치찌개&#39;, &#39;../../images/kimchi_jjigae.jpg&#39;)" class="rounded-full bg-light-surface-container text-light-primary px-gutter-md py-gutter-xs hover:bg-light-surface-variant">
+                    <span class="font-label text-label-md">선택하기</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Re-recommend Box -->
+        <section class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div>
+            <h3 class="font-title text-title-md text-light-on-surface">마음에 드는 메뉴가 없나요?</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">제외할 이유를 고르면 바로 새로 골라드릴게요.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs" data-exclude-group="true">
+            <button type="button" aria-pressed="false" class="rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md">너무 헤비해요</button>
+            <button type="button" aria-pressed="false" class="rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md">재료가 없어요</button>
+            <button type="button" aria-pressed="false" class="rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md">배달로 바꿀래요</button>
+          </div>
+          <button type="button" onclick="refreshRecommendations()" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary border border-light-primary px-gutter-md py-gutter-sm hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">refresh</span>
+            <span class="font-label text-label-lg">새로운 3종 다시 추천받기</span>
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== VIEW 3: 주변 가게 찾기 화면 ==================== -->
+    <div id="view-stores" class="hidden flex-col gap-gutter-md">
+      <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="추천 결과로 돌아가기" onclick="switchView(&#39;view-results&#39;, false)" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </button>
+          <span class="font-title text-title-md text-light-on-surface">주변 가게 찾기</span>
+        </div>
+
+        <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">my_location</span>
+          <span class="font-label text-label-md">연남동</span>
+        </span>
+      </header>
+
+      <main class="px-page-margin flex flex-col gap-gutter-md">
+        <!-- Selected Dish Strip -->
+        <section class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img id="store-dish-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCo7K50WyDAnAsqosFaya_XeLq01ufiYhBDkP39vfpgkdGKKiy6CUaqwIi9VvGzee1Zazmt2L-wZd2zvcNupwOHOgTtDkhnEHHm9cwCYZUZQGHFz6QjsaNwW7NUiS-ORFZKGDZT45yUEJqrwbozAfhjU65D7vxKULqKdbJPjmdWDCC0pV7YfShjgTmt5yXo7GbXRvL9LKnm0r3-zhyrhmpbb2rcbng83RLRPLA8fyJx9iwAbbsL-w" alt="선택 메뉴" class="w-12 h-12 object-cover rounded-md shrink-0" data-stitch-original-src="52419c877a84feab===../../images/sundubu_ramen.jpg">
+            <div>
+              <span class="font-label text-label-sm text-light-primary block">선택한 메뉴</span>
+              <h1 id="store-dish-name" class="font-title text-title-md text-light-on-surface">순두부 열라면</h1>
+            </div>
+          </div>
+          <span class="inline-flex items-center rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface-variant tabular-nums">반경 600m</span>
+        </section>
+
+        <!-- Vector Map Preview -->
+        <section aria-label="주변 매장 지도" class="relative rounded-lg bg-light-surface-container border border-light-outline-variant overflow-hidden h-44">
+          <svg viewBox="0 0 350 176" class="w-full h-full" fill="none" aria-hidden="true">
+            <rect width="350" height="176" fill="#ECEEF3"></rect>
+            <path d="M0 54 H350 M0 124 H350 M88 0 V176 M228 0 V176" stroke="#F8F9FE" stroke-width="10"></path>
+            <path d="M145 0 L185 176" stroke="#F8F9FE" stroke-width="6"></path>
+            <circle cx="170" cy="92" r="56" fill="#17629B" fill-opacity="0.08" stroke="#17629B" stroke-opacity="0.3" stroke-dasharray="4 4"></circle>
+            <circle cx="170" cy="92" r="7" fill="#17629B" stroke="#FFFFFF" stroke-width="2.5"></circle>
+          </svg>
+          <div class="absolute top-gutter-lg left-gutter-xl inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs shadow-sm font-label text-label-sm">1 밤부엌</div>
+          <div class="absolute top-gutter-md right-gutter-lg inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-sm py-gutter-xs shadow-sm font-label text-label-sm">2 24시 분식</div>
+          <div class="absolute bottom-gutter-md right-gutter-md inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-sm py-gutter-xs shadow-sm font-label text-label-sm">3 혼밥의 정석</div>
+        </section>
+
+        <!-- Store Cards -->
+        <section class="flex flex-col gap-gutter-sm">
+          <article class="rounded-lg bg-light-surface-container-lowest text-light-on-surface border-2 border-light-primary p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <div class="flex items-center gap-gutter-xs mb-gutter-xs">
+                  <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm">가장 가까움</span>
+                  <span class="font-mono text-label-md text-light-tertiary tabular-nums">180m · 도보 3분</span>
+                </div>
+                <h2 class="font-title text-title-lg text-light-on-surface">연남동 밤부엌</h2>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs text-light-primary shrink-0">
+                <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="font-mono text-mono-md tabular-nums">4.9</span>
+              </div>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant">1인분 포장·배달 가능 · 포장 시 1,000원 할인</p>
+            <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+              <button type="button" onclick="completeStoreChoice(&#39;연남동 밤부엌 길찾기&#39;)" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container text-light-primary px-gutter-md py-gutter-sm hover:bg-light-surface-variant">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">directions_walk</span>
+                <span class="font-label text-label-md">길찾기</span>
+              </button>
+              <button type="button" onclick="completeStoreChoice(&#39;연남동 밤부엌 배달 연결&#39;)" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm shadow-sm hover:bg-light-primary-container">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">delivery_dining</span>
+                <span class="font-label text-label-md">배달앱 열기</span>
+              </button>
+            </footer>
+          </article>
+
+          <article class="rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-mono text-label-md text-light-tertiary tabular-nums">340m · 도보 5분</span>
+                <h2 class="font-title text-title-md text-light-on-surface">홍대 24시 분식집</h2>
+              </div>
+              <span class="font-mono text-mono-md text-light-primary tabular-nums">★ 4.7</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant">최소주문 6,000원 · 심야 영업</p>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== VIEW 4: 나의 식습관 자동 기록 화면 ==================== -->
+    <div id="view-habits" class="hidden flex-col gap-gutter-lg">
+      <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant</span>
+          </span>
+          <div>
+            <span class="font-headline text-title-lg text-light-on-surface block leading-none">MoodMeal</span>
+            <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">12월 4일 · 자동 식습관 노트</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="px-page-margin flex flex-col gap-gutter-lg">
+        <section>
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance mb-gutter-xs">나의 식습관 리포트</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">추천받은 날짜와 메뉴가 자동으로 기록되어 내 식사 패턴을 한눈에 볼 수 있어요.</p>
+        </section>
+
+        <!-- Auto-Logged Banner -->
+        <section class="rounded-lg bg-light-surface-container-low border-2 border-light-primary p-gutter-md flex items-start gap-gutter-sm shadow-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+          </span>
+          <div>
+            <span class="font-label text-label-sm text-light-primary block mb-gutter-xs">오늘 자동 메모 완료 · 12.04</span>
+            <p id="habit-auto-banner" class="font-body text-body-md text-light-on-surface text-pretty">
+              <strong>순두부 열라면</strong>이 지침·피곤함 기록에 자동 저장되었어요.
+            </p>
+          </div>
+        </section>
+
+        <!-- Summary Metrics -->
+        <section class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant">이번 주 추천 식사</span>
+            <div>
+              <span id="habit-weekly-count" class="font-headline text-headline-md text-light-primary tabular-nums">6회</span>
+              <p class="font-label text-label-sm text-light-on-surface-variant">자취요리 4 · 배달 2</p>
+            </div>
+          </article>
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant">가장 잦은 기분</span>
+            <div>
+              <span class="font-title text-title-lg text-light-on-surface">지침·피곤함</span>
+              <p class="font-label text-label-sm text-light-tertiary tabular-nums">50% · 국물류 선호</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Timeline -->
+        <section id="habit-timeline" class="flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-light-on-surface">자동 식사 메모</h2>
+
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBERsNeHmTnAkNManTQ57UJ3Hh3i017Djofr5jp-Vgp7H-24aR5136Hp8ghg8Glqgj6UmtPJBcrQ5MUefan_bau_-amh0CoPOe--MV1844bfZyRX-S6Bc5LA9NzZgRbrBRDtsloNFCYTzZUYjnqBk8fgyhMTsUks1ZVSuIvcjsI7sV46zGL-eLFErrEEyXmciND9TFsb94KJZEalbONP_VVBaPIkQsQlKZ-frlmwymsmc_4p_Pv" alt="계란 간장밥" class="w-14 h-14 object-cover rounded-md shrink-0" data-stitch-original-src="08a3957ff80dc009===../../images/egg_soy_rice.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">12월 2일 · 12:40</span>
+                <span class="rounded-full bg-light-surface-container px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface-variant">지침·피곤함</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface">계란 간장밥 &amp; 구운 김</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">전자레인지 5분 간편 한 그릇</p>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo5wSfjW-E4UkjOLY4e6trv6lv_wca3FybrDPA692PIMHzAkbP5W02hcF0WPDy_lmFseMqjVwzzNI96bAOMsIk15wzFRDWxqk7SD53FmAk28CYYMFfWNAogWP5EXqvL5HNP1hTVuj-UIEzOayUivJzMfeBmW5DuEp-LV0qgP41aIBqtGRMUmf3UO0pueVG-Lr5x6t0jGpSzDVYJyUPIfxL48wKMIgHiDQ_pTbuMZBvtefUFr2wIA" alt="1인 김치찌개" class="w-14 h-14 object-cover rounded-md shrink-0" data-stitch-original-src="114db05c04c864f9===../../images/kimchi_jjigae.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">11월 30일 · 20:15</span>
+                <span class="rounded-full bg-light-surface-container px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface-variant">우울·위로</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface">1인 김치찌개</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">따뜻한 집밥 스타일로 위로</p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- Interactive Toast Banner -->
+    <div id="proto-toast" class="hidden mx-page-margin mt-gutter-md rounded-lg bg-light-inverse-surface text-light-inverse-on-surface px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm shadow-md">
+      <span id="proto-toast-text" class="font-label text-label-md"></span>
+      <button type="button" onclick="switchView(&#39;view-habits&#39;, true)" class="font-label text-label-md text-light-inverse-primary shrink-0">기록 보기</button>
+    </div>
+
+    <!-- Shared Bottom Navigation Bar (Visible on Destination views: Home & Habits) -->
+    <nav id="bottom-nav" aria-label="하단 내비게이션" class="mt-gutter-lg w-full bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm pt-gutter-sm pb-gutter-md grid grid-cols-2 items-center">
+      <button type="button" data-nav="view-mood" onclick="switchView(&#39;view-mood&#39;, true)" class="flex flex-col items-center gap-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm">홈</span>
+      </button>
+      <button type="button" data-nav="view-habits" onclick="switchView(&#39;view-habits&#39;, true)" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark</span>
+        <span class="font-label text-label-sm">식습관 노트</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script data-stitch-original-script="52419c877a84feab===../../images/sundubu_ramen.jpg|||114db05c04c864f9===../../images/kimchi_jjigae.jpg|||08a3957ff80dc009===../../images/egg_soy_rice.jpg|||52419c877a84feab===../../images/sundubu_ramen.jpg">
+    const state = {
+      mood: '지침·피곤함',
+      method: '10분 자취요리',
+      budget: '1만원 이하',
+      loggedCount: 6,
+      altIndex: 0
+    };
+
+    const altRecommendations = [
+      { name: '순두부 열라면', reason: '지친 퇴근길, 설거지 적은 따뜻한 국물', price: '4,500원', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCo7K50WyDAnAsqosFaya_XeLq01ufiYhBDkP39vfpgkdGKKiy6CUaqwIi9VvGzee1Zazmt2L-wZd2zvcNupwOHOgTtDkhnEHHm9cwCYZUZQGHFz6QjsaNwW7NUiS-ORFZKGDZT45yUEJqrwbozAfhjU65D7vxKULqKdbJPjmdWDCC0pV7YfShjgTmt5yXo7GbXRvL9LKnm0r3-zhyrhmpbb2rcbng83RLRPLA8fyJx9iwAbbsL-w' },
+      { name: '1인 김치찌개', reason: '따끈한 국물로 피로와 스트레스를 한 번에', price: '6,200원', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDo5wSfjW-E4UkjOLY4e6trv6lv_wca3FybrDPA692PIMHzAkbP5W02hcF0WPDy_lmFseMqjVwzzNI96bAOMsIk15wzFRDWxqk7SD53FmAk28CYYMFfWNAogWP5EXqvL5HNP1hTVuj-UIEzOayUivJzMfeBmW5DuEp-LV0qgP41aIBqtGRMUmf3UO0pueVG-Lr5x6t0jGpSzDVYJyUPIfxL48wKMIgHiDQ_pTbuMZBvtefUFr2wIA' },
+      { name: '계란 간장밥', reason: '5분 만에 뚝딱 만드는 따뜻한 한 그릇', price: '2,800원', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBERsNeHmTnAkNManTQ57UJ3Hh3i017Djofr5jp-Vgp7H-24aR5136Hp8ghg8Glqgj6UmtPJBcrQ5MUefan_bau_-amh0CoPOe--MV1844bfZyRX-S6Bc5LA9NzZgRbrBRDtsloNFCYTzZUYjnqBk8fgyhMTsUks1ZVSuIvcjsI7sV46zGL-eLFErrEEyXmciND9TFsb94KJZEalbONP_VVBaPIkQsQlKZ-frlmwymsmc_4p_Pv' }
+    ];
+
+    function switchView(viewId, showNav) {
+      ['view-mood', 'view-results', 'view-stores', 'view-habits'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === viewId) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+
+      const nav = document.getElementById('bottom-nav');
+      if (nav) {
+        if (showNav) nav.classList.remove('hidden');
+        else nav.classList.add('hidden');
+      }
+
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        const target = btn.getAttribute('data-nav');
+        if (target === viewId) {
+          btn.classList.remove('text-light-on-surface-variant');
+          btn.classList.add('text-light-primary');
+        } else {
+          btn.classList.remove('text-light-primary');
+          btn.classList.add('text-light-on-surface-variant');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const moodHeadlineMap = {
+      '지침·피곤함': '지치고 피곤한 오늘, 이런 메뉴 어때요?',
+      '스트레스 폭발': '스트레스 풀고 싶은 오늘, 이런 메뉴 어때요?',
+      '우울·위로 필요': '따뜻한 위로가 필요한 오늘, 이런 메뉴 어때요?',
+      '들뜸·특별한 날': '기분 좋은 특별한 오늘, 이런 메뉴 어때요?'
+    };
+
+    function goToResults() {
+      document.getElementById('result-mood-chip').textContent = state.mood;
+      document.getElementById('result-context-chip').textContent = state.method + ' · ' + state.budget;
+      document.getElementById('result-headline').textContent =
+        moodHeadlineMap[state.mood] || '기분에 딱 맞는 오늘, 이런 메뉴 어때요?';
+      logMealToHabits('순두부 열라면', 'https://lh3.googleusercontent.com/aida/ALJJyrCo7K50WyDAnAsqosFaya_XeLq01ufiYhBDkP39vfpgkdGKKiy6CUaqwIi9VvGzee1Zazmt2L-wZd2zvcNupwOHOgTtDkhnEHHm9cwCYZUZQGHFz6QjsaNwW7NUiS-ORFZKGDZT45yUEJqrwbozAfhjU65D7vxKULqKdbJPjmdWDCC0pV7YfShjgTmt5yXo7GbXRvL9LKnm0r3-zhyrhmpbb2rcbng83RLRPLA8fyJx9iwAbbsL-w');
+      switchView('view-results', false);
+    }
+
+    function refreshRecommendations() {
+      state.altIndex = (state.altIndex + 1) % altRecommendations.length;
+      const item = altRecommendations[state.altIndex];
+      document.getElementById('top-dish-name').textContent = item.name;
+      document.getElementById('top-dish-reason').textContent = item.reason;
+      document.getElementById('top-dish-price').textContent = item.price;
+      document.getElementById('top-dish-img').src = item.img;
+      showToast('제외 조건을 반영해 새로운 메뉴를 추천했어요');
+    }
+
+    function goToStores(dishName, dishImg) {
+      document.getElementById('store-dish-name').textContent = dishName;
+      document.getElementById('store-dish-img').src = dishImg;
+      logMealToHabits(dishName, dishImg);
+      switchView('view-stores', false);
+    }
+
+    function completeStoreChoice(actionLabel) {
+      showToast(actionLabel + ' 완료 · 오늘 식습관 노트에 저장됨');
+    }
+
+    function logMealToHabits(dishName, dishImg) {
+      document.getElementById('habit-auto-banner').innerHTML =
+        '<strong>' + dishName + '</strong>이(가) ' + state.mood + ' 기록에 자동 저장되었어요.';
+      state.loggedCount += 1;
+      document.getElementById('habit-weekly-count').textContent = state.loggedCount + '회';
+
+      const timeline = document.getElementById('habit-timeline');
+      const existingToday = document.getElementById('today-auto-entry');
+      if (existingToday) existingToday.remove();
+
+      const entry = document.createElement('article');
+      entry.id = 'today-auto-entry';
+      entry.className = 'rounded-lg bg-light-surface-container-low border border-light-primary p-gutter-md flex items-center gap-gutter-md shadow-sm';
+      entry.innerHTML =
+        '<img src="' + dishImg + '" alt="' + dishName + '" class="w-14 h-14 object-cover rounded-md shrink-0" />' +
+        '<div class="flex-1 min-w-0">' +
+          '<div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">' +
+            '<span class="font-mono text-label-sm text-light-primary tabular-nums">12월 4일 (오늘) · 방금</span>' +
+            '<span class="rounded-full bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-label text-label-sm text-light-primary">' + state.mood + '</span>' +
+          '</div>' +
+          '<h3 class="font-title text-title-md text-light-on-surface">' + dishName + '</h3>' +
+          '<p class="font-body text-body-md text-light-on-surface-variant">' + state.method + ' · 자동 메모 완료</p>' +
+        '</div>';
+      const heading = timeline.querySelector('h2');
+      if (heading && heading.nextSibling) {
+        timeline.insertBefore(entry, heading.nextSibling);
+      } else {
+        timeline.appendChild(entry);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('proto-toast');
+      const text = document.getElementById('proto-toast-text');
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3600);
+    }
+
+    // Bind Mood cards
+    document.querySelectorAll('[data-mood-card="true"]').forEach((card) => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('[data-mood-card="true"]').forEach((c) => {
+          c.setAttribute('aria-pressed', 'false');
+          c.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-container-low', 'shadow-sm');
+          c.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+          const b = c.querySelector('[data-mood-badge="true"]');
+          if (b) b.classList.add('hidden');
+        });
+        card.setAttribute('aria-pressed', 'true');
+        card.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+        card.classList.add('border-2', 'border-light-primary', 'bg-light-surface-container-low', 'shadow-sm');
+        const badge = card.querySelector('[data-mood-badge="true"]');
+        if (badge) badge.classList.remove('hidden');
+        state.mood = card.getAttribute('data-mood-label') || '지침·피곤함';
+        document.getElementById('cta-label').textContent = state.mood + ' 맞춤 메뉴 추천받기';
+      });
+    });
+
+    // Bind Filter chips
+    document.querySelectorAll('[data-filter-group]').forEach((group) => {
+      const groupKey = group.getAttribute('data-filter-group');
+      const buttons = group.querySelectorAll('button');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container', 'border-light-primary');
+            b.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+          btn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container', 'border-light-primary');
+          state[groupKey] = btn.getAttribute('data-filter-val') || '';
+        });
+      });
+    });
+
+    // Bind Exclusion chips
+    document.querySelectorAll('[data-exclude-group="true"] button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pressed = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', String(!pressed));
+        if (!pressed) {
+          btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border-light-outline-variant');
+          btn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container', 'border-light-primary');
+        } else {
+          btn.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container', 'border-light-primary');
+          btn.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border-light-outline-variant');
+        }
+      });
+    });
+  </script>
+
+
+</body></html>
